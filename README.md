@@ -18,18 +18,19 @@ QualityLab is a self-contained practice system for an e-commerce catalogue, cart
 | Independent HTTP contract regression | requests, Python, pytest | 28/28 passed |
 | Database | SQLite, SQL, Python | 20/20 passed |
 | Accessibility smoke | Playwright, Python | 10/10 passed |
-| **Automated test total** | **NUnit + pytest** | **163/163 passed** |
+| Advanced risk regression | pytest, HTTP, SQLite | 34/34 passed |
+| **Automated test total** | **NUnit + pytest** | **197/197 passed** |
 | API collection | Postman / Newman, JavaScript | 25 requests; 44 assertions passed |
 | Performance smoke | k6, JavaScript | 5 workload scenarios; thresholds passed |
 | Container verification | Docker Compose | Health check passed |
 
-**Verified baseline:** [successful CI run — 9/9 jobs](https://github.com/asipicha/QA-Portfolio/actions/runs/46992626017) (commit `1f175d2`). Download JUnit, TRX, Allure, Newman and k6 reports from that run's artifacts. See [verification evidence](docs/evidence/README.md) for the recorded baseline and earlier local results.
+**Verified baseline:** [successful CI run — 10/10 jobs](https://github.com/asipicha/QA-Portfolio/actions/runs/46995658808) (commit `754f76f`). Download JUnit, TRX, Allure, Newman and k6 reports from that run's artifacts. See [verification evidence](docs/evidence/README.md) for the recorded baseline and earlier local results.
 
-The two UI suites deliberately run the same 40 business scenarios in different browsers and frameworks; REST clients overlap intentionally. Newman requests and k6 workloads are counted separately from the 163 automated test cases. The manual catalogue contains 68 designed cases, not a claim of separate manual execution. All application code, test data and tooling configuration are contained in this repository.
+The two UI suites deliberately run the same 40 business scenarios in different browsers and frameworks; REST clients overlap intentionally. Newman requests and k6 workloads are counted separately from the 197 automated test cases. The manual catalogue contains 68 designed cases, not a claim of separate manual execution. All application code, test data and tooling configuration are contained in this repository.
 
 ## Advanced regression extension
 
-The current suite contains **197 NUnit/pytest cases** (163 verified in the prior CI baseline plus 34 new advanced regressions). The new suite passed locally together with all 48 original Python HTTP and database cases: **82/82**. The full 197-case CI gate is configured; consult the live badge and Actions for the latest run.
+All **197 NUnit/pytest cases** passed in the linked CI baseline, including 34 advanced regressions. The advanced suite also passed locally together with all 48 original Python HTTP and database cases: **82/82**.
 
 - [Advanced regression catalogue](docs/advanced-regression.md): boundary values, session expiry, ownership, concurrent stock contention, atomicity and malformed input.
 - [QL-002 defect and verified local retest](docs/defects/QL-002-resource-id-overflow.md): resource ID overflow caused aborted connections; regression tests and range validation now prevent it.
@@ -40,7 +41,7 @@ The current suite contains **197 NUnit/pytest cases** (163 verified in the prior
 | Evidence | What it demonstrates |
 |---|---|
 | [Requirements](docs/requirements.md) and [test strategy](docs/test-strategy.md) | Risk-based test planning and acceptance criteria |
-| [68 manual cases](docs/manual-test-cases.csv) and [coverage matrix](docs/coverage.md) | Test design, priorities, steps, expected results and traceability |
+| [68 manual cases](docs/manual-test-cases.csv), [execution guide](docs/manual-execution.md) and [coverage matrix](docs/coverage.md) | Test design, priorities, steps, expected results and traceability |
 | [Defect report and retest](docs/defects/QL-001-password-normalization.md) | A reproduced defect, root cause, fix and executable regression |
 | [Selenium suite](tests/dotnet/SeleniumTests.cs) and [page object](tests/dotnet/WorkspacePage.cs) | C#, NUnit, Firefox, explicit waits, screenshot diagnostics |
 | [Playwright suite](tests/python/test_ui.py) and [page object](tests/python/pages.py) | Python, browser contexts, role-based locators, traces |

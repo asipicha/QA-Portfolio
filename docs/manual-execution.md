@@ -1,0 +1,33 @@
+# Manual execution guide
+
+## Purpose
+
+The [manual catalogue](manual-test-cases.csv) contains 40 browser and 28 HTTP cases. Automated coverage is verified in [CI run 46995658808](https://github.com/asipicha/QA-Portfolio/actions/runs/46995658808), but this is not a manual execution record. Use [the execution log](manual-execution-log.csv) to record actual independent observations. All rows start as Not run.
+
+## Environment and test data
+
+- Start the local demo target from the repository root: `python -m app.server --db manual-session.sqlite3 --port 8765`.
+- Open http://127.0.0.1:8765 in a desktop browser. Register unique disposable test accounts using the application. Use a fresh account for empty-cart/order/task scenarios. Use a new disposable database for cases that require original shared stock, especially API27.
+- For HTTP cases import the [Postman collection](../postman/QualityLab.postman_collection.json) as a reference, or send individual requests using the [API contract](api-contract.md). Set the Authorization header with the token returned by login. Execute each step individually and inspect its response; running the collection automatically is not manual execution.
+- Record OS, browser/version, target commit, date and test database identifier in session notes. Do not retain tokens or passwords in shared screenshots.
+- Use only local disposable data. Stop the target and remove the disposable database after execution.
+
+## Execution sequence
+
+| Group | Cases | Focus |
+|---|---|---|
+| Authentication | UI01–07, API01–09, API26, API28 | Positive and negative login, logout, session and payload validation |
+| Catalogue | UI08–14, API10–13 | Sorting, search and response contents |
+| Cart | UI15–22, API14–17 | Quantity, arithmetic, update, persistence |
+| Checkout | UI23–28, API18–19, API27 | Confirmation, validation, history and stock contention |
+| Tasks | UI29–40, API20–25 | CRUD, status filters, persistence and ownership |
+
+Follow the preconditions and steps of each catalogue row. Reset test data between independent cases. For cases involving two accounts, use separate browser profiles or separate API tokens. Prioritize P1, then P2 and P3. If an environment issue prevents execution, record Blocked, not Pass.
+
+## Recording results
+
+For each case, record Pass, Fail, Blocked or Not run; the actual observed result; a screenshot or sanitized HTTP response reference; tester and execution date. For failures, use the [defect template](defects/template.md) and link the defect ID. Retest after a fix and preserve the original failure evidence. A manual pass requires independent execution and matching expected behavior. Do not populate results from automation alone.
+
+## Exit criteria
+
+Report totals by outcome and unresolved defects. Require all P1 cases executed and no unresolved critical defects for a manual sign-off. The current log is deliberately unsigned and unexecuted; the automated baseline remains a separate verified result.

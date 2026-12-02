@@ -1,5 +1,9 @@
 # Verification evidence
 
+## Expanded verified CI baseline
+
+[Run 46995658808](https://github.com/asipicha/QA-Portfolio/actions/runs/46995658808), commit `754f76fb63a073fde86469f386d5768d8abb7b23`: all ten jobs completed successfully. The six original NUnit/pytest suites (163 cases) and advanced contract suite (34 cases) met their exact-count gates: **197/197 passed**. Newman, five k6 workloads, and Docker health also passed. All ten report artifacts were present at verification. This supersedes the earlier baseline below; manual execution is not implied by automated evidence.
+
 ## Verified GitHub Actions baseline
 
 [Successful CI run 46992626017](https://github.com/asipicha/QA-Portfolio/actions/runs/46992626017), commit `1f175d2cab4a1b15a6d67d009c3d6999f5e5b123`. Completed on 2 December 2026 UTC.
