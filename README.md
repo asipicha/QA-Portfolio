@@ -19,7 +19,7 @@ QualityLab is a self-contained practice system for an e-commerce catalogue, cart
 | Accessibility smoke | Playwright, Python | 10 cases | Not run — browser policy |
 | Independent HTTP contract regression | requests, Python, pytest | 28 cases | **28/28 passed** |
 
-**Evidence:** [local test report](docs/evidence/local-junit.xml) and [verification notes](docs/evidence/README.md). Designed coverage is not a pass count. The two UI suites deliberately run the same 40 business scenarios in different browsers and frameworks; the REST clients overlap intentionally as independent checks. Request collections and load scenarios are not interchangeable with unit-test counts. No external service or old repository is required.
+**Evidence:** [local test report](docs/evidence/local-junit.xml) and [verification notes](docs/evidence/README.md). Designed coverage is not a pass count. The two UI suites deliberately run the same 40 business scenarios in different browsers and frameworks; the REST clients overlap intentionally as independent checks. Request collections and load scenarios are not interchangeable with unit-test counts. All required application code, test data and tooling configuration are contained in this repository.
 
 ## Recruiter quick tour
 
@@ -83,4 +83,3 @@ HTTP contract checks / k6 ────────┘                     └─
 
 This intentionally small application is built for QA practice and does not claim production security, payment processing, enterprise load capacity or WCAG certification. The accessibility suite is a targeted smoke audit, not a complete audit. Performance thresholds are local smoke budgets, not production SLAs. The Postman flow is sequential by design and uses a disposable database. Allure HTML reports are generated for pytest suites; NUnit publishes TRX and diagnostic files. Package versions are pinned for reproducibility; CI action tags and base image tags are not digest-pinned.
 
-This portfolio is an AI-assisted engineering practice project; the owner should understand and be able to explain each scenario and design choice before presenting it at an interview.
