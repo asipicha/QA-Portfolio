@@ -1,0 +1,8 @@
+services:
+  qualitylab:
+    build: .
+    ports:
+      - '127.0.0.1:8765:8765'
+    tmpfs:
+      - /data:uid=10001,gid=10001,mode=0700
+    read_only: true

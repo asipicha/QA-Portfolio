@@ -1,0 +1,69 @@
+Case ID,Requirement,Priority,Title,Preconditions,Steps,Expected result,Automation,Manual status
+UI01,AUTH-01,P1,Valid login,Registered user; signed out,Enter correct username and password; select Sign in,Product catalog with five products appears,Selenium C#; Playwright Python,Not run manually
+UI02,AUTH-01,P1,Reject wrong password,Registered user; signed out,Enter registered username and incorrect password; select Sign in,Invalid credentials alert; sign-in view remains,Selenium C#; Playwright Python,Not run manually
+UI03,AUTH-01,P2,Missing username,Signed out,Leave username blank; enter password; submit,Username validation alert,Selenium C#; Playwright Python,Not run manually
+UI04,AUTH-01,P2,Missing password,Registered user; signed out,Enter username; leave password blank; submit,Password validation alert,Selenium C#; Playwright Python,Not run manually
+UI05,AUTH-01,P1,Logout,Signed in,Select Sign out,Sign-in view appears; navigation hidden,Selenium C#; Playwright Python,Not run manually
+UI06,AUTH-01,P1,Session survives refresh,Signed in,Refresh browser,Product catalog remains accessible,Selenium C#; Playwright Python,Not run manually
+UI07,AUTH-01,P1,Revoked session after refresh,Signed in,Sign out; refresh browser,Sign-in view remains,Selenium C#; Playwright Python,Not run manually
+UI08,CAT-01,P2,Name ascending,Signed in,Choose Name A–Z,All five names are in ascending alphabetical order,Selenium C#; Playwright Python,Not run manually
+UI09,CAT-01,P2,Name descending,Signed in,Choose Name Z–A,All five names are in descending alphabetical order,Selenium C#; Playwright Python,Not run manually
+UI10,CAT-01,P2,Price ascending,Signed in,Choose Price low to high,All five numeric prices ascending,Selenium C#; Playwright Python,Not run manually
+UI11,CAT-01,P2,Price descending,Signed in,Choose Price high to low,All five numeric prices descending,Selenium C#; Playwright Python,Not run manually
+UI12,CAT-01,P2,Search match,Signed in,Search for mug,Only Travel Mug appears,Selenium C#; Playwright Python,Not run manually
+UI13,CAT-01,P3,No search match,Signed in,Search for impossible,No products found is displayed,Selenium C#; Playwright Python,Not run manually
+UI14,CAT-01,P2,Case-insensitive search,Signed in,Search for NOTEBOOK,Only Notebook appears,Selenium C#; Playwright Python,Not run manually
+UI15,CART-01,P2,Empty cart,Signed in; fresh account,Open cart,"No items, total $0.00, badge 0",Selenium C#; Playwright Python,Not run manually
+UI16,CART-01,P1,Add a product,Signed in,Add Notebook; open cart,"Notebook, quantity 1, total $5.99, badge 1",Selenium C#; Playwright Python,Not run manually
+UI17,CART-01,P1,Repeated add,Signed in,Add Notebook twice; open cart,"One line, quantity 2, total $11.98, badge 2",Selenium C#; Playwright Python,Not run manually
+UI18,CART-01,P1,Multiple products,Signed in,Add Notebook and Desk Lamp; open cart,"Two distinct lines, total $30.98, badge 2",Selenium C#; Playwright Python,Not run manually
+UI19,CART-01,P1,Update quantity,Notebook in cart,Set quantity 3; select Update,Total $17.97; badge 3,Selenium C#; Playwright Python,Not run manually
+UI20,CART-01,P1,Reject invalid quantity,Notebook in cart,Set quantity 0; select Update,Validation alert; badge remains 1,Selenium C#; Playwright Python,Not run manually
+UI21,CART-01,P1,Remove product,Notebook in cart,Select Remove Notebook,Cart empty; badge 0,Selenium C#; Playwright Python,Not run manually
+UI22,CART-01,P1,Cart persistence,Notebook added,Refresh; open cart,Notebook remains; badge 1,Selenium C#; Playwright Python,Not run manually
+UI23,ORD-01,P1,Successful checkout,Notebook in cart,Open cart; Checkout; enter Test Customer and 6000; Place order,Order confirmed; paid $5.99; badge 0,Selenium C#; Playwright Python,Not run manually
+UI24,ORD-01,P1,Missing customer,Notebook in cart; checkout open,Leave customer blank; enter postal code; Place order,Customer validation; checkout view remains,Selenium C#; Playwright Python,Not run manually
+UI25,ORD-01,P1,Invalid postal code,Notebook in cart; checkout open,Enter customer; enter ! as postal code; Place order,Postal validation; cart badge remains 1,Selenium C#; Playwright Python,Not run manually
+UI26,ORD-01,P2,Cancel checkout,Notebook in cart; checkout open,Select Cancel,Cart view with original item; badge 1,Selenium C#; Playwright Python,Not run manually
+UI27,ORD-01,P1,Order history,Notebook in cart,Complete order; open Orders,One order with $5.99,Selenium C#; Playwright Python,Not run manually
+UI28,ORD-01,P3,Empty order history,Fresh signed-in account,Open Orders,No orders yet,Selenium C#; Playwright Python,Not run manually
+UI29,TASK-01,P3,Empty task board,Fresh signed-in account,Open Tasks,No tasks found,Selenium C#; Playwright Python,Not run manually
+UI30,TASK-01,P1,Create task with priority,Signed in; task board,Create Review release; description Check logs; priority high,"Title, description and high priority appear",Selenium C#; Playwright Python,Not run manually
+UI31,TASK-01,P2,Whitespace-only task,Signed in; task board,Enter three spaces as title; Add task,Validation alert; no task created,Selenium C#; Playwright Python,Not run manually
+UI32,TASK-01,P2,Trim task title,Signed in; task board,Create title with surrounding spaces,Displayed title trimmed,Selenium C#; Playwright Python,Not run manually
+UI33,TASK-01,P1,Complete task,Open task Review exists,Select Complete Review,Status done,Selenium C#; Playwright Python,Not run manually
+UI34,TASK-01,P1,Reopen task,Completed task Review exists,Select Reopen Review,Status open,Selenium C#; Playwright Python,Not run manually
+UI35,TASK-01,P2,Filter open tasks,One open and one completed task,Choose Open filter,Only open task visible,Selenium C#; Playwright Python,Not run manually
+UI36,TASK-01,P2,Filter completed tasks,One open and one completed task,Choose Done filter,Only completed task visible,Selenium C#; Playwright Python,Not run manually
+UI37,TASK-01,P1,Edit task,Task Old exists,Select Edit Old; change title to New; Save task,Only New appears,Selenium C#; Playwright Python,Not run manually
+UI38,TASK-01,P2,Cancel edit,Task Old exists,Select Edit Old; change title to New; Cancel,Old title remains,Selenium C#; Playwright Python,Not run manually
+UI39,TASK-01,P1,Delete target only,Tasks Keep and Remove exist,Delete Remove,Keep remains; Remove absent,Selenium C#; Playwright Python,Not run manually
+UI40,TASK-01,P1,Task persistence,Task Persist exists,Complete it; refresh; return to Tasks,Persist exists with status done,Selenium C#; Playwright Python,Not run manually
+API01,AUTH-01,P1,Health,Target started,GET /health,200; status=ok,RestSharp C#; Python HTTP,Not run manually
+API02,AUTH-01,P1,Register,Fresh username,POST /api/auth/register with valid username and password,201; username and id; no password hash,RestSharp C#; Python HTTP,Not run manually
+API03,AUTH-01,P1,Duplicate registration,User exists,POST identical registration,409 duplicate error,RestSharp C#; Python HTTP,Not run manually
+API04,AUTH-01,P2,Invalid registration,None,POST username ab and password short,400 validation error,RestSharp C#; Python HTTP,Not run manually
+API05,AUTH-01,P1,Login,User exists,POST /api/auth/login with valid credentials,200; nonempty session token,RestSharp C#; Python HTTP,Not run manually
+API06,AUTH-01,P1,Wrong credentials,User exists,POST login with incorrect password,401,RestSharp C#; Python HTTP,Not run manually
+API07,ISO-01,P1,Missing/invalid authentication,No valid token,GET /api/tasks without valid session,401,RestSharp C#; Python HTTP,Not run manually
+API08,AUTH-01,P1,Logout revokes token,Authenticated user,POST /api/auth/logout; GET /api/me with old token,200 then 401,RestSharp C#; Python HTTP,Not run manually
+API09,AUTH-02,P1,Profile data exposure,Authenticated user,GET /api/me,200; own username; no hash,RestSharp C#; Python HTTP,Not run manually
+API10,CAT-01,P2,Catalog contract,Authenticated user,GET /api/products,200; five items; positive prices,RestSharp C#; Python HTTP,Not run manually
+API11,CAT-01,P2,Numeric sort,Authenticated user,GET /api/products?sort=price_desc,200; all prices descending,RestSharp C#; Python HTTP,Not run manually
+API12,CAT-01,P2,Case-insensitive search,Authenticated user,GET /api/products?q=MUG,200; Travel Mug only,RestSharp C#; Python HTTP,Not run manually
+API13,CAT-01,P2,Invalid sort,Authenticated user,GET /api/products?sort=unexpected,400,RestSharp C#; Python HTTP,Not run manually
+API14,CART-01,P1,Cart upsert,Authenticated user,PUT /api/cart/2 qty 2 then qty 3; GET cart,200; one line; 3 units; total 1797 cents,RestSharp C#; Python HTTP,Not run manually
+API15,CART-01,P1,Invalid quantity,Authenticated user,PUT /api/cart/2 qty 0,400,RestSharp C#; Python HTTP,Not run manually
+API16,CART-01,P2,Unknown product,Authenticated user,PUT /api/cart/999 qty 1,404,RestSharp C#; Python HTTP,Not run manually
+API17,CART-01,P1,Remove cart line,Cart item exists,DELETE /api/cart/2; GET cart,200; empty cart,RestSharp C#; Python HTTP,Not run manually
+API18,ORD-01,P1,Empty checkout,Empty cart,POST /api/orders with valid details,400,RestSharp C#; Python HTTP,Not run manually
+API19,ORD-01,P1,Checkout integrity,Notebook qty 2 in cart,POST order; GET cart; GET orders,201; total 1198; cart cleared; order exists,RestSharp C#; Python HTTP,Not run manually
+API20,TASK-01,P1,Create task,Authenticated user,POST /api/tasks with title and high priority,"201; title, priority high, status open",RestSharp C#; Python HTTP,Not run manually
+API21,TASK-01,P1,Read task,Own task exists,GET /api/tasks/{id},200; correct title,RestSharp C#; Python HTTP,Not run manually
+API22,TASK-01,P1,Edit task,Own task exists,PUT task with new title and done status,200; updated fields,RestSharp C#; Python HTTP,Not run manually
+API23,TASK-01,P1,Delete task,Own task exists,DELETE task; GET same id,200; then 404,RestSharp C#; Python HTTP,Not run manually
+API24,TASK-01,P2,Blank title,Authenticated user,POST task with spaces only,400,RestSharp C#; Python HTTP,Not run manually
+API25,ISO-01,P1,Cross-owner access,Two users; first owns task,"Second user attempts GET, PUT and DELETE; first reads original",All foreign requests 404; original unchanged,RestSharp C#; Python HTTP,Not run manually
+API26,AUTH-02,P1,Exact password comparison,Fresh username,Register with surrounding spaces; login without them; login with exact password,"201, 401, 200 respectively",Python HTTP,Not run manually
+API27,ORD-02,P1,Stock conflict rollback,Two users each reserve all 10 USB Hubs,"First checks out; second attempts checkout; check stock, cart and orders",First 201; second 409; second cart intact; no second order; stock 0,Python HTTP,Not run manually
+API28,AUTH-01,P2,Reject non-object JSON,None,POST register with JSON array,400; JSON object required,Python HTTP,Not run manually

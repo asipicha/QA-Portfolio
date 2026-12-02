@@ -1,0 +1,1 @@
+"""QualityLab practice target."""
