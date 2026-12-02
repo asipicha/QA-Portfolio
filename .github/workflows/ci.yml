@@ -12,7 +12,8 @@ concurrency:
 jobs:
   python:
     name: Python / ${{ matrix.suite }}
-    runs-on: ubuntu-latest
+    # Use an OS supported by the pinned Playwright browser release.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
