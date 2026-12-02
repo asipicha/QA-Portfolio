@@ -7,10 +7,33 @@ The [manual catalogue](manual-test-cases.csv) contains 40 browser and 28 HTTP ca
 ## Environment and test data
 
 - Start the local demo target from the repository root: `python -m app.server --db manual-session.sqlite3 --port 8765`.
-- Open http://127.0.0.1:8765 in a desktop browser. Register unique disposable test accounts using the application. Use a fresh account for empty-cart/order/task scenarios. Use a new disposable database for cases that require original shared stock, especially API27.
+- Open http://127.0.0.1:8765 in a desktop browser. The browser only supports sign-in; register unique disposable accounts through the API first (example below). Use a fresh account for empty-cart/order/task scenarios. Use a new disposable database for cases that require original shared stock, especially API27.
 - For HTTP cases import the [Postman collection](../postman/QualityLab.postman_collection.json) as a reference, or send individual requests using the [API contract](api-contract.md). Set the Authorization header with the token returned by login. Execute each step individually and inspect its response; running the collection automatically is not manual execution.
 - Record OS, browser/version, target commit, date and test database identifier in session notes. Do not retain tokens or passwords in shared screenshots.
 - Use only local disposable data. Stop the target and remove the disposable database after execution.
+
+### Create a disposable account
+
+With the target running, execute the following Python commands in a second terminal (Python with the documented requests dependency):
+
+```python
+import requests
+import uuid
+
+base = "http://127.0.0.1:8765"
+username = "manual_" + uuid.uuid4().hex[:12]
+password = "practice-password-123"
+response = requests.post(
+    base + "/api/auth/register",
+    json={"username": username, "password": password},
+    timeout=5,
+)
+response.raise_for_status()
+assert response.status_code == 201
+print("Disposable username:", username)
+```
+
+Use the printed username and the example disposable password in the sign-in screen. For an independent API case, use an individual login request and record only sanitized response fields. Never include the session token in shared evidence.
 
 ## Execution sequence
 

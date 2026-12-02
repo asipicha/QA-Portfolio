@@ -49,6 +49,7 @@ All **197 NUnit/pytest cases** passed in the linked CI baseline, including 34 ad
 | [Postman collection](postman/QualityLab.postman_collection.json) | Sequential API flow, dynamic variables, response assertions |
 | [Database tests](tests/python/test_database.py), [SQL examples](sql/analysis_queries.sql) | Constraints, transactions, joins, aggregates and reconciliation |
 | [Performance](performance/qualitylab.js) and [accessibility](tests/python/test_accessibility.py) | Local load thresholds, keyboard and semantic checks |
+| [Browser screenshot evidence](docs/evidence/screenshots.md) | Selected verified UI end states, captured during CI |
 | [CI workflow](.github/workflows/ci.yml) and [runbook](docs/runbook.md) | Independent jobs, evidence gates and downloadable Allure reports |
 
 ## Quick start

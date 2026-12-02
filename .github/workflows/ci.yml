@@ -54,6 +54,9 @@ jobs:
         run: |
           mkdir -p artifacts/${{ matrix.suite }}
           python -m pytest -q ${{ matrix.path }} --junitxml=artifacts/${{ matrix.suite }}/results.xml --alluredir=artifacts/${{ matrix.suite }}/allure-results
+      - name: Verify browser screenshot evidence
+        if: matrix.suite == 'playwright'
+        run: python scripts/check-screenshots.py artifacts/playwright/diagnostics/screenshots >> "$GITHUB_STEP_SUMMARY"
       - name: Verify actual case count and result
         if: always()
         run: python scripts/check-junit.py artifacts/${{ matrix.suite }}/results.xml ${{ matrix.expected }} >> "$GITHUB_STEP_SUMMARY"
