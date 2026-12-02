@@ -1,9 +1,32 @@
-# Verification evidence for the initial project package
+# Verification evidence
+
+## Verified GitHub Actions baseline
+
+[Successful CI run 46992626017](https://github.com/asipicha/QA-Portfolio/actions/runs/46992626017), commit `1f175d2cab4a1b15a6d67d009c3d6999f5e5b123`. Completed on 2 December 2026 UTC.
+
+| Suite | Observed result |
+|---|---:|
+| Selenium / Firefox | 40 passed |
+| Playwright / Chromium | 40 passed |
+| RestSharp / NUnit | 25 passed |
+| Python HTTP contract | 28 passed |
+| SQLite database | 20 passed |
+| Accessibility smoke | 10 passed |
+| **Total NUnit and pytest cases** | **163 passed** |
+| Newman | 25 requests and 44 assertions; zero failures |
+| k6 | Five local workload scenarios; job passed |
+| Docker | Container health check passed |
+
+All nine jobs completed successfully. Their logs and nine report artifacts are available on the linked run while GitHub retains them. Allure reports are downloadable artifacts, not a hosted site. The initial CI run failed during Playwright browser installation on Ubuntu 26.04; the workflow was corrected to use Ubuntu 24.04 for Python suites. The verified run includes this correction.
+
+Manual test cases are designed and traceable, but a separate full manual execution is not claimed. These results validate the demonstration application in the specified test environment, not production readiness or comprehensive security/accessibility certification.
+
+## Earlier local evidence
 
 **Executed:** 20 database cases and 28 independent HTTP contract cases against disposable local SQLite databases and the real HTTP service. 48 tests passed, zero failed/skipped. See [local-junit.xml](local-junit.xml). This is an actual pytest report with host metadata removed, not a synthetic report. The initial local reproduction of QL-001 was followed by a regression test and successful retest.
 
 **Blocked:** two representative Playwright cases were attempted with the installed Chromium browser; navigation failed at setup with `net::ERR_BLOCKED_BY_ADMINISTRATOR` on the local HTTP URL. The remaining browser cases and accessibility checks were not executed here. This is not evidence that the UI test cases fail or pass.
 
-**Not executed:** .NET/Selenium/RestSharp (SDK and Firefox unavailable), Newman, k6, Docker and Allure report generation (required runtimes unavailable in this environment). The GitHub CI workflow is provided to execute them on a suitable runner. No GitHub run or pass status is claimed until it actually occurs.
+**Not executed:** .NET/Selenium/RestSharp (SDK and Firefox unavailable), Newman, k6, Docker and Allure report generation (required runtimes unavailable in this environment). The GitHub CI workflow is provided to execute them on a suitable runner. The completed GitHub baseline above supersedes these initial local execution limitations.
 
 Local run environment: Python 3.13, pytest 9.0.2, requests 2.32.5. The supplied requirements pin a separate Python 3.12 CI toolchain, so the first GitHub run must independently verify that dependency set.

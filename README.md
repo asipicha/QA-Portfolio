@@ -8,18 +8,24 @@ QualityLab is a self-contained practice system for an e-commerce catalogue, cart
 
 ## At a glance
 
-| Test layer | Tools | Designed coverage | Verified locally in this package |
-|---|---|---:|---|
-| UI regression / cross-browser | Selenium, Firefox, C#, NUnit | 40 cases | Not run — .NET/Firefox unavailable |
-| UI regression / cross-browser | Playwright, Chromium, Python, pytest | 40 cases | Blocked by local browser policy |
-| REST API | RestSharp, C#, NUnit | 25 cases | Not run — .NET unavailable |
-| API collection | Postman / Newman, JavaScript | 25 requests | Not run — Newman unavailable |
-| Database | SQLite, SQL, Python | 20 cases | **20/20 passed** |
-| Performance smoke | k6, JavaScript | 5 workload scenarios | Not run — k6 unavailable |
-| Accessibility smoke | Playwright, Python | 10 cases | Not run — browser policy |
-| Independent HTTP contract regression | requests, Python, pytest | 28 cases | **28/28 passed** |
+[![QualityLab verification](https://github.com/asipicha/QA-Portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/asipicha/QA-Portfolio/actions/workflows/ci.yml)
 
-**Evidence:** [local test report](docs/evidence/local-junit.xml) and [verification notes](docs/evidence/README.md). Designed coverage is not a pass count. The two UI suites deliberately run the same 40 business scenarios in different browsers and frameworks; the REST clients overlap intentionally as independent checks. Request collections and load scenarios are not interchangeable with unit-test counts. All required application code, test data and tooling configuration are contained in this repository.
+| Test layer | Tools | Verified in CI |
+|---|---|---:|
+| UI regression / cross-browser | Selenium, Firefox, C#, NUnit | 40/40 passed |
+| UI regression / cross-browser | Playwright, Chromium, Python, pytest | 40/40 passed |
+| REST API | RestSharp, C#, NUnit | 25/25 passed |
+| Independent HTTP contract regression | requests, Python, pytest | 28/28 passed |
+| Database | SQLite, SQL, Python | 20/20 passed |
+| Accessibility smoke | Playwright, Python | 10/10 passed |
+| **Automated test total** | **NUnit + pytest** | **163/163 passed** |
+| API collection | Postman / Newman, JavaScript | 25 requests; 44 assertions passed |
+| Performance smoke | k6, JavaScript | 5 workload scenarios; thresholds passed |
+| Container verification | Docker Compose | Health check passed |
+
+**Verified baseline:** [successful CI run — 9/9 jobs](https://github.com/asipicha/QA-Portfolio/actions/runs/46992626017) (commit `1f175d2`). Download JUnit, TRX, Allure, Newman and k6 reports from that run's artifacts. See [verification evidence](docs/evidence/README.md) for the recorded baseline and earlier local results.
+
+The two UI suites deliberately run the same 40 business scenarios in different browsers and frameworks; REST clients overlap intentionally. Newman requests and k6 workloads are counted separately from the 163 automated test cases. The manual catalogue contains 68 designed cases, not a claim of separate manual execution. All application code, test data and tooling configuration are contained in this repository.
 
 ## Recruiter quick tour
 
