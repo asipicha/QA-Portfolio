@@ -37,3 +37,7 @@ Entry: schema and fixture load, target health, dependency restore, browsers avai
 4. Data ownership: separate sessions and isolated carts/orders; attempt access to an ID owned by a different test account.
 
 Record observations with exact environment, steps, expected and actual results. Do not mark unexecuted charters as passed.
+
+## Advanced regression gate
+
+The 34-case [advanced catalogue](advanced-regression.md) adds boundary partitions, state-preserving rejection, token expiry and independent session revocation, cart/order ownership, simultaneous checkout and malformed requests. ADV33–ADV34 reproduce and retest QL-002. Validate all 34 results in the independent CI evidence gate; do not treat a local retest as complete browser/CI verification.

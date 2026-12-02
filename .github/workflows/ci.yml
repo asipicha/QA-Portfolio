@@ -27,6 +27,10 @@ jobs:
             path: tests/python/test_http_contract.py
             expected: 28
             browser: false
+          - suite: advanced-contract
+            path: tests/python/test_advanced_contract.py
+            expected: 34
+            browser: false
           - suite: playwright
             path: tests/python/test_ui.py
             expected: 40

@@ -30,3 +30,7 @@ Manual test cases are designed and traceable, but a separate full manual executi
 **Not executed:** .NET/Selenium/RestSharp (SDK and Firefox unavailable), Newman, k6, Docker and Allure report generation (required runtimes unavailable in this environment). The GitHub CI workflow is provided to execute them on a suitable runner. The completed GitHub baseline above supersedes these initial local execution limitations.
 
 Local run environment: Python 3.13, pytest 9.0.2, requests 2.32.5. The supplied requirements pin a separate Python 3.12 CI toolchain, so the first GitHub run must independently verify that dependency set.
+
+## Advanced regression local retest
+
+The new 34-case suite initially returned 32 passing and two failing cases (ADV33–ADV34, resource ID overflow). After [QL-002](../defects/QL-002-resource-id-overflow.md) was corrected, all 34 new cases plus the original 48 HTTP/database cases passed together (82/82). The [sanitized local JUnit report](advanced-local-junit.xml) contains the actual runner results, with hostname metadata removed. Full CI is separate from this local evidence.

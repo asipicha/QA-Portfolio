@@ -24,3 +24,5 @@ Base URL: `http://127.0.0.1:8765`. JSON requests and responses. Register a dispo
 Example payloads: register/login `{ "username": "qa_demo", "password": "local-test-password" }`; cart `{ "quantity": 2 }`; order `{ "customer": "Test Customer", "postal_code": "6000" }`; task `{ "title": "Review release", "description": "Check logs", "priority": "high", "status": "open" }`.
 
 `PUT /api/tasks/{id}` supports updating a subset of fields in this teaching contract. Catalog sort values: `name`, `name_desc`, `price`, `price_desc`. Filter values: `all`, `open`, `done`. Monetary values are integer cents. Tokens expire after one hour. All mutations require an authorized test account. The application is intended for loopback or an isolated CI/container test environment, not internet exposure.
+
+Resource IDs outside the positive signed 64-bit SQLite key range return 404 rather than aborting the HTTP connection. See [QL-002](defects/QL-002-resource-id-overflow.md) and ADV33–ADV34.

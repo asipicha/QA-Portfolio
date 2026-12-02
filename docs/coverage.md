@@ -16,3 +16,7 @@ The manual catalogue defines 40 UI and 28 HTTP business scenarios. UI01–UI40 a
 | PERF-01 | — | — | k6 health, catalog, cart, tasks, search |
 
 Manual execution status is intentionally separate from automated evidence. The test strategy lists exploratory areas that are not claimed as executed.
+
+## Advanced regression extension
+
+[ADV01–ADV34](advanced-regression.md) expands coverage for AUTH-01, AUTH-02, CART-01, ORD-01/02, TASK-01 and ISO-01. It includes a controlled simultaneous checkout, boundary partitions, preservation of persisted state, session expiry and the QL-002 regression. This is a separate 34-case automated suite, not a claim of 34 additional manually executed cases.

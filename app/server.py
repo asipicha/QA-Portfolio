@@ -33,6 +33,15 @@ def string(data, key, maximum, minimum=1, default=None, *, trim=True):
     return value
 
 
+def resource_id(raw):
+    """Reject IDs outside SQLite’s positive signed 64-bit key range."""
+    digits = raw.lstrip("0")
+    require(0 < len(digits) <= 19, 404, "Resource not found")
+    value = int(digits)
+    require(value <= 2**63 - 1, 404, "Resource not found")
+    return value
+
+
 def task_data(data):
     title = string(data, 'title', 120)
     description = string(data, 'description', 500, 0, '')
@@ -144,7 +153,7 @@ class Handler(BaseHTTPRequestHandler):
                     items = [dict(x) for x in c.execute('SELECT p.id,p.name,p.price_cents,cart.quantity FROM cart JOIN products p ON p.id=cart.product_id WHERE user_id=? ORDER BY p.id', (uid,))]
                     status, result = 200, {'items': items, 'count': sum(x['quantity'] for x in items), 'total_cents': sum(x['quantity']*x['price_cents'] for x in items)}
                 elif (m := re.fullmatch(r'/api/cart/(\d+)', path)) and method in ('PUT', 'DELETE'):
-                    pid = int(m[1])
+                    pid = resource_id(m[1])
                     if method == 'DELETE':
                         require(c.execute('DELETE FROM cart WHERE user_id=? AND product_id=?', (uid, pid)).rowcount == 1, 404, 'Cart item not found')
                         status, result = 200, {'message': 'Removed'}
@@ -181,7 +190,7 @@ class Handler(BaseHTTPRequestHandler):
                     tid = c.execute('INSERT INTO tasks(user_id,title,description,status,priority) VALUES (?,?,?,?,?)', (uid,*values)).lastrowid
                     status, result = 201, dict(c.execute('SELECT * FROM tasks WHERE id=?', (tid,)).fetchone())
                 elif (m := re.fullmatch(r'/api/tasks/(\d+)', path)) and method in ('GET','PUT','DELETE'):
-                    tid = int(m[1])
+                    tid = resource_id(m[1])
                     row = c.execute('SELECT * FROM tasks WHERE id=? AND user_id=?', (tid,uid)).fetchone()
                     require(row is not None, 404, 'Task not found')
                     if method == 'GET':

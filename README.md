@@ -27,6 +27,14 @@ QualityLab is a self-contained practice system for an e-commerce catalogue, cart
 
 The two UI suites deliberately run the same 40 business scenarios in different browsers and frameworks; REST clients overlap intentionally. Newman requests and k6 workloads are counted separately from the 163 automated test cases. The manual catalogue contains 68 designed cases, not a claim of separate manual execution. All application code, test data and tooling configuration are contained in this repository.
 
+## Advanced regression extension
+
+The current suite contains **197 NUnit/pytest cases** (163 verified in the prior CI baseline plus 34 new advanced regressions). The new suite passed locally together with all 48 original Python HTTP and database cases: **82/82**. The full 197-case CI gate is configured; consult the live badge and Actions for the latest run.
+
+- [Advanced regression catalogue](docs/advanced-regression.md): boundary values, session expiry, ownership, concurrent stock contention, atomicity and malformed input.
+- [QL-002 defect and verified local retest](docs/defects/QL-002-resource-id-overflow.md): resource ID overflow caused aborted connections; regression tests and range validation now prevent it.
+- [Actual 82-case local JUnit report](docs/evidence/advanced-local-junit.xml).
+
 ## Recruiter quick tour
 
 | Evidence | What it demonstrates |
@@ -51,7 +59,7 @@ python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python -m pytest -q tests/python/test_database.py tests/python/test_http_contract.py
+python -m pytest -q tests/python/test_database.py tests/python/test_http_contract.py tests/python/test_advanced_contract.py
 ```
 
 Run Chromium browser and accessibility tests:

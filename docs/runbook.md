@@ -7,6 +7,7 @@ From the repository root, install `requirements.txt` in a virtual environment. F
 ```bash
 python -m pytest -q tests/python/test_database.py --junitxml=artifacts/database.xml
 python -m pytest -q tests/python/test_http_contract.py --junitxml=artifacts/http.xml
+python -m pytest -q tests/python/test_advanced_contract.py --junitxml=artifacts/advanced.xml
 python -m pytest -q tests/python/test_ui.py --junitxml=artifacts/ui.xml
 python -m pytest -q tests/python/test_accessibility.py --junitxml=artifacts/accessibility.xml
 dotnet test tests/dotnet/QualityLab.Tests.csproj -c Release --filter TestCategory=API
@@ -30,7 +31,7 @@ On Windows without Bash, open a terminal and run `python -m app.server --db qual
 
 ## CI and reports
 
-The workflow triggers on main pushes and pull requests. Four Python suites and two NUnit suites run independently, with Newman, k6 and Docker health jobs. All expected JUnit/TRX counts are verified, and the Newman job checks request and assertion totals. A missing report is a failure, not a pass. Raw evidence, screenshots, traces, Allure HTML output and k6 summary are uploaded per job.
+The workflow triggers on main pushes and pull requests. Five Python suites and two NUnit suites run independently, with Newman, k6 and Docker health jobs. All expected JUnit/TRX counts are verified, and the Newman job checks request and assertion totals. A missing report is a failure, not a pass. Raw evidence, screenshots, traces, Allure HTML output and k6 summary are uploaded per job.
 
 For local Allure HTML, install Java 17 and Node, then run `python -m pytest tests/python/test_http_contract.py --alluredir=allure-results` and `npx --yes allure-commandline@2.32.0 generate allure-results --clean -o allure-report`. The generated report is a test artifact, not a hosted portfolio website.
 
