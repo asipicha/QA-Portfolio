@@ -1,5 +1,9 @@
 # Verification evidence
 
+## Latest verified test-code baseline
+
+[Run 47005269806](https://github.com/asipicha/QA-Portfolio/actions/runs/47005269806), commit `b0c5629`: all ten CI jobs passed after the test-code formatting changes, including 197 NUnit/pytest cases and the expanded 40-case screenshot/trace evidence gate. The separate [independent browser setup attempt](manual-browser-blocker.md) remained blocked by browser policy; manual UI execution is not claimed.
+
 ## Latest verified baseline
 
 [Run 47002757271](https://github.com/asipicha/QA-Portfolio/actions/runs/47002757271), commit `850bdd7aca23ae87ca38dfd4e3b16a71fc198240`: all ten CI jobs completed successfully. 197 NUnit/pytest cases, 25 Newman requests with 44 assertions, five k6 workloads, and Docker health met their gates. The [permanent screenshot gallery](screenshots.md) preserves the eight PNGs from earlier successful run 46997313319. The [interactive API review](interactive-api-review.md) records 28 separate observations; the [Excel workbook](../QualityLab-Manual-QA.xlsx) summarizes the review and remaining manual browser scope.

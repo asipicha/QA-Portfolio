@@ -2,7 +2,19 @@
 
 ## Purpose
 
-The [manual catalogue](manual-test-cases.csv) contains 40 browser and 28 HTTP cases. Automated coverage is verified in [CI run 46995658808](https://github.com/asipicha/QA-Portfolio/actions/runs/46995658808), but this is not a manual execution record. Use [the Excel workbook](QualityLab-Manual-QA.xlsx) and [the execution log](manual-execution-log.csv) to record actual independent observations. The log records 28 completed interactive HTTP reviews and 40 browser cases not run independently. See the [actual API observations](evidence/interactive-api-review.md).
+The [manual catalogue](manual-test-cases.csv) contains 40 browser and 28 HTTP cases. Automated coverage is verified in [CI run 47005269806](https://github.com/asipicha/QA-Portfolio/actions/runs/47005269806), but this is not a manual execution record. Use [the Excel workbook](QualityLab-Manual-QA.xlsx) and [the execution log](manual-execution-log.csv) to record actual independent observations. The log records 28 completed interactive HTTP reviews and 40 browser cases not run independently. See the [actual API observations](evidence/interactive-api-review.md).
+
+## Quick manual session (desktop)
+
+From the repository root, run:
+
+```bash
+python scripts/start-manual-session.py
+```
+
+This setup helper starts a disposable loopback target, creates a test account, prints its credentials, and opens the default browser. It does not execute or mark any test as passed. Enter `n` to create another fresh account and use a new private window to sign in. Enter `q` to stop and remove the temporary database. Restart the helper if a case needs reset shared catalogue stock. Use the existing case catalogue, capture plan and execution log to record your own observations.
+
+The latest independent browser attempt was blocked by the local environment before UI01 could start: [setup evidence](evidence/manual-browser-blocker.md).
 
 ## Environment and test data
 

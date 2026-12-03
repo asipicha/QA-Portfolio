@@ -24,7 +24,7 @@ QualityLab is a self-contained practice system for an e-commerce catalogue, cart
 | Performance smoke | k6, JavaScript | 5 workload scenarios; thresholds passed |
 | Container verification | Docker Compose | Health check passed |
 
-**Verified baseline:** [successful CI run — 10/10 jobs](https://github.com/asipicha/QA-Portfolio/actions/runs/47003576434) (commit `233b515`). Download JUnit, TRX, Allure, Newman and k6 reports from that run's artifacts. See [verification evidence](docs/evidence/README.md) for the recorded baseline and earlier local results.
+**Verified baseline:** [successful CI run — 10/10 jobs](https://github.com/asipicha/QA-Portfolio/actions/runs/47005269806) (commit `b0c5629`). Download JUnit, TRX, Allure, Newman and k6 reports from that run's artifacts. See [verification evidence](docs/evidence/README.md) for the recorded baseline and earlier local results.
 
 The two UI suites deliberately run the same 40 business scenarios in different browsers and frameworks; REST clients overlap intentionally. Newman requests and k6 workloads are counted separately from the 197 automated test cases. The manual catalogue contains 68 designed cases: 28 completed interactive HTTP reviews and 40 browser cases not run independently. All application code, test data and tooling configuration are contained in this repository.
 
@@ -44,7 +44,7 @@ Actual Chromium captures from [CI run 46997313319](https://github.com/asipicha/Q
 |---|---|
 | ![Product catalogue](docs/evidence/screenshots/UI01-catalogue.png) | ![Order confirmation](docs/evidence/screenshots/UI23-order-confirmation.png) |
 
-[View all eight preserved screenshots and their provenance](docs/evidence/screenshots.md). The expanded CI workflow is configured to collect one screenshot and one replayable Playwright trace for each of the 40 UI cases; see the [case-by-case evidence index](docs/evidence/ui-evidence-index.md). The expanded evidence must pass the new CI gate before it is treated as verified.
+[View all eight preserved screenshots and their provenance](docs/evidence/screenshots.md). The expanded CI workflow is configured to collect one screenshot and one replayable Playwright trace for each of the 40 UI cases; see the [case-by-case evidence index](docs/evidence/ui-evidence-index.md). The expanded evidence gate passed in the linked verified CI baseline: 40 screenshot/trace pairs.
 
 ## Test execution and manual QA
 
@@ -53,7 +53,8 @@ Actual Chromium captures from [CI run 46997313319](https://github.com/asipicha/Q
 - [Test execution report](docs/test-execution-report.md): verified release baseline, defect disposition and residual risks.
 - [Interactive API review — 28/28](docs/evidence/interactive-api-review.md): actual individual HTTP response observations, separate from the automated suites.
 - [Manual execution log](docs/manual-execution-log.csv): 28 recorded API outcomes and 40 outstanding independent browser cases.
-- [Manual UI capture plan](docs/manual-ui-evidence.csv): separate evidence references for the 40 human-executed browser cases; automated images must not be used as manual sign-off.
+- [Manual UI capture plan](docs/manual-ui-evidence.csv): separate evidence references for the 40 browser cases awaiting independent execution; automated images must not be used as manual sign-off.
+- [Manual session setup](docs/manual-execution.md#quick-manual-session-desktop): start the disposable target and prepare accounts using one command. The independent browser review was blocked at setup; [environment evidence](docs/evidence/manual-browser-blocker.md).
 
 ## Recruiter quick tour
 
