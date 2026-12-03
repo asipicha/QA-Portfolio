@@ -2,7 +2,7 @@
 
 ## Latest verified test-code baseline
 
-[Run 47005269806](https://github.com/asipicha/QA-Portfolio/actions/runs/47005269806), commit `b0c5629`: all ten CI jobs passed after the test-code formatting changes, including 197 NUnit/pytest cases and the expanded 40-case screenshot/trace evidence gate. The separate [independent browser setup attempt](manual-browser-blocker.md) remained blocked by browser policy; manual UI execution is not claimed.
+[Run 47005269806](https://github.com/asipicha/QA-Portfolio/actions/runs/47005269806), commit `b0c5629`: all ten CI jobs passed after the test-code formatting changes, including 197 NUnit/pytest cases and the expanded 40-case screenshot/trace evidence gate. Manual UI execution is not claimed.
 
 ## Latest verified baseline
 

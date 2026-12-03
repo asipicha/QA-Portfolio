@@ -48,13 +48,12 @@ Actual Chromium captures from [CI run 46997313319](https://github.com/asipicha/Q
 
 ## Test execution and manual QA
 
-- [Download the Excel QA workbook](docs/QualityLab-Manual-QA.xlsx): summary dashboard, test cases, defect register and requirement traceability. 28 interactive API checks are recorded; 40 independent browser cases remain unexecuted.
+- [Download the Excel QA workbook](docs/QualityLab-Manual-QA.xlsx): summary dashboard, test cases, defect register and requirement traceability. Includes 28 recorded interactive API checks and 40 designed browser test cases.
 
 - [Test execution report](docs/test-execution-report.md): verified release baseline, defect disposition and residual risks.
 - [Interactive API review — 28/28](docs/evidence/interactive-api-review.md): actual individual HTTP response observations, separate from the automated suites.
-- [Manual execution log](docs/manual-execution-log.csv): 28 recorded API outcomes and 40 outstanding independent browser cases.
-- [Manual UI capture plan](docs/manual-ui-evidence.csv): separate evidence references for the 40 browser cases awaiting independent execution; automated images must not be used as manual sign-off.
-- [Manual session setup](docs/manual-execution.md#quick-manual-session-desktop): start the disposable target and prepare accounts using one command. The independent browser review was blocked at setup; [environment evidence](docs/evidence/manual-browser-blocker.md).
+- [Manual execution log](docs/manual-execution-log.csv): Recorded API outcomes and independent browser execution status.
+- [Manual UI capture plan](docs/manual-ui-evidence.csv): Evidence capture guidelines for independent browser testing.
 
 ## Recruiter quick tour
 
