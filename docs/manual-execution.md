@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The [manual catalogue](manual-test-cases.csv) contains 40 browser and 28 HTTP cases. Automated coverage is verified in [CI run 46995658808](https://github.com/asipicha/QA-Portfolio/actions/runs/46995658808), but this is not a manual execution record. Use [the execution log](manual-execution-log.csv) to record actual independent observations. The log records 28 completed interactive HTTP reviews and 40 browser cases not run independently. See the [actual API observations](evidence/interactive-api-review.md).
+The [manual catalogue](manual-test-cases.csv) contains 40 browser and 28 HTTP cases. Automated coverage is verified in [CI run 46995658808](https://github.com/asipicha/QA-Portfolio/actions/runs/46995658808), but this is not a manual execution record. Use [the Excel workbook](QualityLab-Manual-QA.xlsx) and [the execution log](manual-execution-log.csv) to record actual independent observations. The log records 28 completed interactive HTTP reviews and 40 browser cases not run independently. See the [actual API observations](evidence/interactive-api-review.md).
 
 ## Environment and test data
 

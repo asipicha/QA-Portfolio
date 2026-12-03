@@ -1,5 +1,9 @@
 # Verification evidence
 
+## Latest verified baseline
+
+[Run 47002757271](https://github.com/asipicha/QA-Portfolio/actions/runs/47002757271), commit `850bdd7aca23ae87ca38dfd4e3b16a71fc198240`: all ten CI jobs completed successfully. 197 NUnit/pytest cases, 25 Newman requests with 44 assertions, five k6 workloads, and Docker health met their gates. The [permanent screenshot gallery](screenshots.md) preserves the eight PNGs from earlier successful run 46997313319. The [interactive API review](interactive-api-review.md) records 28 separate observations; the [Excel workbook](../QualityLab-Manual-QA.xlsx) summarizes the review and remaining manual browser scope.
+
 ## Expanded verified CI baseline
 
 [Run 46995658808](https://github.com/asipicha/QA-Portfolio/actions/runs/46995658808), commit `754f76fb63a073fde86469f386d5768d8abb7b23`: all ten jobs completed successfully. The six original NUnit/pytest suites (163 cases) and advanced contract suite (34 cases) met their exact-count gates: **197/197 passed**. Newman, five k6 workloads, and Docker health also passed. All ten report artifacts were present at verification. This supersedes the earlier baseline below; manual execution is not implied by automated evidence.

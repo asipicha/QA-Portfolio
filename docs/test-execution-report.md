@@ -25,11 +25,11 @@
 | k6 | Five bounded workloads passed | k6-results |
 | Docker Compose | Container health passed | docker-health |
 
-Eight genuine PNG captures were checked in the Playwright job. See [screenshot evidence](evidence/screenshots.md) and the original run artifacts. Counts are execution counts, not distinct business requirements. Newman assertions and k6 workloads are separate from NUnit/pytest totals.
+Eight genuine PNG captures were checked in the Playwright job and are preserved in Git. See [screenshot evidence](evidence/screenshots.md) and the original run artifacts. Counts are execution counts, not distinct business requirements. Newman assertions and k6 workloads are separate from NUnit/pytest totals.
 
 ## Independent execution
 
-The [interactive API review](evidence/interactive-api-review.md) records 28 actual case observations. The [manual log](manual-execution-log.csv) distinguishes these from 40 not-run browser cases. Automated UI passes are not relabeled as manual passes.
+The [interactive API review](evidence/interactive-api-review.md) records 28 actual case observations. The [Excel workbook](QualityLab-Manual-QA.xlsx) and [manual log](manual-execution-log.csv) distinguish these from 40 not-run browser cases. Automated UI passes are not relabeled as manual passes.
 
 ## Defect disposition
 
