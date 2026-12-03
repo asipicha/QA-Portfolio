@@ -24,9 +24,9 @@ QualityLab is a self-contained practice system for an e-commerce catalogue, cart
 | Performance smoke | k6, JavaScript | 5 workload scenarios; thresholds passed |
 | Container verification | Docker Compose | Health check passed |
 
-**Verified baseline:** [successful CI run — 10/10 jobs](https://github.com/asipicha/QA-Portfolio/actions/runs/46995658808) (commit `754f76f`). Download JUnit, TRX, Allure, Newman and k6 reports from that run's artifacts. See [verification evidence](docs/evidence/README.md) for the recorded baseline and earlier local results.
+**Verified baseline:** [successful CI run — 10/10 jobs](https://github.com/asipicha/QA-Portfolio/actions/runs/46997313319) (commit `bbe3df3`). Download JUnit, TRX, Allure, Newman and k6 reports from that run's artifacts. See [verification evidence](docs/evidence/README.md) for the recorded baseline and earlier local results.
 
-The two UI suites deliberately run the same 40 business scenarios in different browsers and frameworks; REST clients overlap intentionally. Newman requests and k6 workloads are counted separately from the 197 automated test cases. The manual catalogue contains 68 designed cases, not a claim of separate manual execution. All application code, test data and tooling configuration are contained in this repository.
+The two UI suites deliberately run the same 40 business scenarios in different browsers and frameworks; REST clients overlap intentionally. Newman requests and k6 workloads are counted separately from the 197 automated test cases. The manual catalogue contains 68 designed cases: 28 completed interactive HTTP reviews and 40 browser cases not run independently. All application code, test data and tooling configuration are contained in this repository.
 
 ## Advanced regression extension
 
@@ -35,6 +35,12 @@ All **197 NUnit/pytest cases** passed in the linked CI baseline, including 34 ad
 - [Advanced regression catalogue](docs/advanced-regression.md): boundary values, session expiry, ownership, concurrent stock contention, atomicity and malformed input.
 - [QL-002 defect and verified local retest](docs/defects/QL-002-resource-id-overflow.md): resource ID overflow caused aborted connections; regression tests and range validation now prevent it.
 - [Actual 82-case local JUnit report](docs/evidence/advanced-local-junit.xml).
+
+## Test execution and manual QA
+
+- [Test execution report](docs/test-execution-report.md): verified release baseline, defect disposition and residual risks.
+- [Interactive API review — 28/28](docs/evidence/interactive-api-review.md): actual individual HTTP response observations, separate from the automated suites.
+- [Manual execution log](docs/manual-execution-log.csv): 28 recorded API outcomes and 40 outstanding independent browser cases.
 
 ## Recruiter quick tour
 

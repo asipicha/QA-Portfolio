@@ -39,31 +39,31 @@ UI37,Not run,,,,,
 UI38,Not run,,,,,
 UI39,Not run,,,,,
 UI40,Not run,,,,,
-API01,Not run,,,,,
-API02,Not run,,,,,
-API03,Not run,,,,,
-API04,Not run,,,,,
-API05,Not run,,,,,
-API06,Not run,,,,,
-API07,Not run,,,,,
-API08,Not run,,,,,
-API09,Not run,,,,,
-API10,Not run,,,,,
-API11,Not run,,,,,
-API12,Not run,,,,,
-API13,Not run,,,,,
-API14,Not run,,,,,
-API15,Not run,,,,,
-API16,Not run,,,,,
-API17,Not run,,,,,
-API18,Not run,,,,,
-API19,Not run,,,,,
-API20,Not run,,,,,
-API21,Not run,,,,,
-API22,Not run,,,,,
-API23,Not run,,,,,
-API24,Not run,,,,,
-API25,Not run,,,,,
-API26,Not run,,,,,
-API27,Not run,,,,,
-API28,Not run,,,,,
+API01,Pass,"GET /health returned 200; status=ok.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API02,Pass,"Registration returned 201, id 1 and username explore_primary; no password hash.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API03,Pass,"Repeating the registration returned 409: Username already exists.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API04,Pass,"Username ab with short password returned 400: username must contain 3-40 characters.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API05,Pass,"Valid credentials returned 200 and a nonempty token; the token was redacted from evidence.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API06,Pass,"Wrong password returned 401: Invalid credentials.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API07,Pass,"GET /api/tasks without authentication returned 401.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API08,Pass,"Logout returned 200; GET /api/me with the revoked token returned 401.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API09,Pass,"After a fresh login, profile returned 200, id 1 and own username; no hash.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API10,Pass,"Catalogue returned 200, five products and positive prices 2499; 599; 1599; 3499; 2999 cents.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API11,Pass,"Descending sort returned 200; prices 3499; 2999; 2499; 1599; 599 cents.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API12,Pass,"Search MUG returned 200 and only Travel Mug.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API13,Pass,"Invalid sort returned 400: Invalid sort.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API14,Pass,"Two PUTs returned 200; GET cart returned one Notebook row, count 3, total 1797 cents.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API15,Pass,"Quantity 0 returned 400: Quantity must be 1-10.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API16,Pass,"Product 999 returned 404: Product not found.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API17,Pass,"DELETE returned 200; GET cart returned empty items, count 0, total 0.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API18,Pass,"Checkout with an empty cart returned 400: Cart is empty.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API19,Pass,"Checkout returned 201, order 1, total 1198 cents; cart empty and order history contained that order.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API20,Pass,"Create returned 201; Review title, Verify release description, high priority and open status.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API21,Pass,"GET own task returned 200 and title Review.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API22,Pass,"PUT returned 200; title Review updated and status done.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API23,Pass,"DELETE returned 200; subsequent GET returned 404.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API24,Pass,"Whitespace title returned 400: title must contain 1-120 characters.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API25,Pass,"Second account GET, PUT and DELETE returned 404; original owner GET returned 200 and unchanged Private task.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API26,Pass,"Registration with surrounding spaces returned 201; stripped password login 401; exact password login 200.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API27,Pass,"Both users reserved 10 USB Hubs; first checkout 201, second 409; second cart count 10, total 34990, no orders; stock 0.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03
+API28,Pass,"JSON array registration returned 400: JSON object required.",evidence/interactive-api-review.md#observations,,Interactive HTTP review,2026-12-03

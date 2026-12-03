@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The [manual catalogue](manual-test-cases.csv) contains 40 browser and 28 HTTP cases. Automated coverage is verified in [CI run 46995658808](https://github.com/asipicha/QA-Portfolio/actions/runs/46995658808), but this is not a manual execution record. Use [the execution log](manual-execution-log.csv) to record actual independent observations. All rows start as Not run.
+The [manual catalogue](manual-test-cases.csv) contains 40 browser and 28 HTTP cases. Automated coverage is verified in [CI run 46995658808](https://github.com/asipicha/QA-Portfolio/actions/runs/46995658808), but this is not a manual execution record. Use [the execution log](manual-execution-log.csv) to record actual independent observations. The log records 28 completed interactive HTTP reviews and 40 browser cases not run independently. See the [actual API observations](evidence/interactive-api-review.md).
 
 ## Environment and test data
 
@@ -53,4 +53,4 @@ For each case, record Pass, Fail, Blocked or Not run; the actual observed result
 
 ## Exit criteria
 
-Report totals by outcome and unresolved defects. Require all P1 cases executed and no unresolved critical defects for a manual sign-off. The current log is deliberately unsigned and unexecuted; the automated baseline remains a separate verified result.
+Report totals by outcome and unresolved defects. Require all P1 cases executed and no unresolved critical defects for a manual sign-off. The interactive HTTP review is recorded but the manual browser session remains unsigned and not executed independently; the automated baseline remains a separate verified result.
