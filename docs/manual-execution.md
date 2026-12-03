@@ -47,6 +47,10 @@ Use the printed username and the example disposable password in the sign-in scre
 
 Follow the preconditions and steps of each catalogue row. Reset test data between independent cases. For cases involving two accounts, use separate browser profiles or separate API tokens. Prioritize P1, then P2 and P3. If an environment issue prevents execution, record Blocked, not Pass.
 
+## Evidence for independent browser execution
+
+Use the [manual UI capture plan](manual-ui-evidence.csv) alongside the case catalogue. Save independently captured evidence under `manual/UIxx/` using descriptive filenames. For refresh, logout, persistence, edit/cancel and other state transitions, capture before and after or record a short sequence of actions; a single final screenshot cannot demonstrate the transition. A failed case needs a defect ID and its own evidence; a retest must preserve the initial failure and record the new result. Keep manual and automated evidence separate. Do not copy automated screenshots into the manual evidence folder.
+
 ## Recording results
 
 For each case, record Pass, Fail, Blocked or Not run; the actual observed result; a screenshot or sanitized HTTP response reference; tester and execution date. For failures, use the [defect template](defects/template.md) and link the defect ID. Retest after a fix and preserve the original failure evidence. A manual pass requires independent execution and matching expected behavior. Do not populate results from automation alone.

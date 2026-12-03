@@ -57,8 +57,8 @@ The captures show selected automated test end states, not mockups or human/manua
 Install the Python dependencies and Chromium, then run:
 
 ```bash
-python -m pytest -q tests/python/test_ui.py
-python scripts/check-screenshots.py artifacts/python/screenshots
+python -m pytest -q tests/python/test_ui.py --junitxml=artifacts/ui-results.xml
+python scripts/check-screenshots.py artifacts/python artifacts/ui-results.xml
 ```
 
-The CI workflow checks the eight PNG files and uploads them with JUnit and Allure results. The preserved images above remain available after the original CI artifacts expire. Failure screenshots and traces are separate diagnostics.
+The expanded CI workflow checks all 40 PNG/trace pairs against the actual passing JUnit case IDs and uploads them with JUnit and Allure results. See the [case evidence index](ui-evidence-index.md). The preserved images above remain available after the original CI artifacts expire. Failure screenshots and traces are separate diagnostics.

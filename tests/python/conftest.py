@@ -1,5 +1,6 @@
 """Isolated test data, browser lifecycle and evidence capture."""
 import os
+import re
 import threading
 import uuid
 from pathlib import Path
@@ -11,17 +12,15 @@ from playwright.sync_api import sync_playwright
 from app.server import create_server
 
 
-# Capture these verified end states even when the tests pass.
-SCREENSHOT_CASES = {
-    "test_ui01_valid_login": "UI01-catalogue",
-    "test_ui02_wrong_password": "UI02-invalid-login",
-    "test_ui18_multiple_products": "UI18-cart-total",
-    "test_ui20_invalid_quantity": "UI20-quantity-validation",
-    "test_ui23_checkout_success": "UI23-order-confirmation",
-    "test_ui27_order_history": "UI27-order-history",
-    "test_ui30_create_task": "UI30-task-creation",
-    "test_ui33_complete_task": "UI33-completed-task",
-}
+def browser_case_id(node):
+    """Return the catalogue ID for a browser regression, not accessibility tests."""
+    if node.path.name != "test_ui.py":
+        return None
+    match = re.match(r"test_ui(\d{2})_", node.name)
+    if match:
+        return "UI" + match.group(1)
+    match = re.search(r"\[(UI\d{2})-", node.name)
+    return match.group(1) if match else None
 
 
 @pytest.fixture(scope="session")
@@ -101,12 +100,16 @@ def page(browser, server, request):
             page.screenshot(path=str(destination / (name + ".png")), full_page=True)
             context.tracing.stop(path=str(destination / (name + ".zip")))
         else:
-            screenshot = SCREENSHOT_CASES.get(request.node.name)
-            if report is not None and report.passed and screenshot:
+            case_id = browser_case_id(request.node)
+            if report is not None and report.passed and case_id:
                 gallery = destination / "screenshots"
+                traces = destination / "traces"
                 gallery.mkdir(parents=True, exist_ok=True)
-                page.screenshot(path=str(gallery / (screenshot + ".png")), full_page=True)
-            context.tracing.stop()
+                traces.mkdir(parents=True, exist_ok=True)
+                page.screenshot(path=str(gallery / f"{case_id}.png"), full_page=True)
+                context.tracing.stop(path=str(traces / f"{case_id}.zip"))
+            else:
+                context.tracing.stop()
     finally:
         context.close()
 
