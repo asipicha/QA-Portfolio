@@ -20,17 +20,20 @@ public abstract class LabFixture
         var configured = Environment.GetEnvironmentVariable("QA_ROOT");
         if (!string.IsNullOrEmpty(configured)) return configured;
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir != null; dir = dir.Parent)
-            if (File.Exists(Path.Combine(dir.FullName, "app", "server.py"))) return dir.FullName;
+        if (File.Exists(Path.Combine(dir.FullName, "app", "server.py"))) return dir.FullName;
         throw new DirectoryNotFoundException("Set QA_ROOT to the repository root.");
     }
 
     [SetUp]
+
     public async Task StartLab()
     {
         _temp = Path.Combine(Path.GetTempPath(), "qualitylab-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_temp);
         var start = new ProcessStartInfo(Environment.GetEnvironmentVariable("QA_PYTHON") ?? "python3")
-        { WorkingDirectory = Root(), UseShellExecute = false, RedirectStandardOutput = true, CreateNoWindow = true };
+        {
+            WorkingDirectory = Root(), UseShellExecute = false, RedirectStandardOutput = true, CreateNoWindow = true
+        };
         foreach (var arg in new[] { "-m", "app.server", "--port", "0", "--db", Path.Combine(_temp, "lab.db") }) start.ArgumentList.Add(arg);
         try
         {
@@ -43,9 +46,14 @@ public abstract class LabFixture
             var registered = await Send(Method.Post, "/api/auth/register", new { username = Username, password = Password }, false);
             Code(registered, 201);
             var login = await Send(Method.Post, "/api/auth/login", new { username = Username, password = Password }, false);
-            Code(login, 200); Token = Json(login).GetProperty("token").GetString()!;
+            Code(login, 200);
+            Token = Json(login).GetProperty("token").GetString()!;
         }
-        catch { StopLab(); throw; }
+        catch
+        {
+            StopLab();
+            throw;
+        }
     }
 
     protected async Task<RestResponse> Send(Method method, string path, object? body = null, bool authenticated = true, string? token = null)
@@ -59,18 +67,28 @@ public abstract class LabFixture
     protected static JsonElement Json(RestResponse r) => JsonSerializer.Deserialize<JsonElement>(r.Content ?? "null");
     protected async Task<int> TaskId(string title)
     {
-        var r = await Send(Method.Post, "/api/tasks", new { title }); Code(r, 201); return Json(r).GetProperty("id").GetInt32();
+        var r = await Send(Method.Post, "/api/tasks", new { title });
+        Code(r, 201);
+        return Json(r).GetProperty("id").GetInt32();
     }
     protected async Task Cart(int quantity = 1)
-    { Code(await Send(Method.Put, "/api/cart/2", new { quantity }), 200); }
+    {
+        Code(await Send(Method.Put, "/api/cart/2", new { quantity }), 200);
+    }
     [TearDown]
     public void StopLab()
     {
-        Client?.Dispose(); Client = null!;
+        Client?.Dispose();
+        Client = null!;
         if (_server is not null)
         {
-            if (!_server.HasExited) { _server.Kill(entireProcessTree: true); _server.WaitForExit(5000); }
-            _server.Dispose(); _server = null;
+            if (!_server.HasExited)
+            {
+                _server.Kill(entireProcessTree: true);
+                _server.WaitForExit(5000);
+            }
+            _server.Dispose();
+            _server = null;
         }
         if (_temp is not null && Directory.Exists(_temp)) Directory.Delete(_temp, true);
         _temp = null;

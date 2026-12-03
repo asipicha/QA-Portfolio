@@ -36,6 +36,8 @@ def call(server, auth, method, path, **kwargs):
 
 
 @pytest.mark.parametrize("length,expected", [(2, 400), (3, 201), (40, 201), (41, 400)], ids=["ADV01-below-min", "ADV02-min", "ADV03-max", "ADV04-above-max"])
+
+
 def test_username_boundaries(server, length, expected):
     response = register(server, "u" * length)
     assert response.status_code == expected
@@ -46,6 +48,8 @@ def test_username_boundaries(server, length, expected):
 
 
 @pytest.mark.parametrize("length,expected", [(7, 400), (8, 201), (128, 201), (129, 400)], ids=["ADV05-below-min", "ADV06-min", "ADV07-max", "ADV08-above-max"])
+
+
 def test_password_boundaries(server, length, expected):
     password = "p" * length
     response = register(server, "boundary_user", password)
@@ -57,6 +61,8 @@ def test_password_boundaries(server, length, expected):
 
 
 @pytest.mark.parametrize("quantity", [0, 11, True, 1.5, "2"], ids=["ADV09-zero", "ADV10-over-max", "ADV11-boolean", "ADV12-fraction", "ADV13-string"])
+
+
 def test_cart_rejects_invalid_quantity_without_mutation(api, quantity):
     assert api("PUT", "/cart/2", json={"quantity": 2}).status_code == 200
     before = api("GET", "/cart").json()
@@ -65,6 +71,8 @@ def test_cart_rejects_invalid_quantity_without_mutation(api, quantity):
 
 
 @pytest.mark.parametrize("length,expected", [(0, 400), (1, 201), (120, 201), (121, 400)], ids=["ADV14-empty", "ADV15-min", "ADV16-max", "ADV17-above-max"])
+
+
 def test_task_title_boundaries(api, length, expected):
     response = api("POST", "/tasks", json={"title": "x" * length})
     assert response.status_code == expected
@@ -75,6 +83,8 @@ def test_task_title_boundaries(api, length, expected):
 
 
 @pytest.mark.parametrize("length,expected", [(0, 201), (500, 201), (501, 400)], ids=["ADV18-empty", "ADV19-max", "ADV20-above-max"])
+
+
 def test_description_boundaries(api, length, expected):
     response = api("POST", "/tasks", json={"title": "Description boundary", "description": "d" * length})
     assert response.status_code == expected
@@ -85,6 +95,8 @@ def test_description_boundaries(api, length, expected):
 
 
 @pytest.mark.parametrize("field,value", [("priority", "urgent"), ("status", "invalid")], ids=["ADV21-priority", "ADV22-status"])
+
+
 def test_invalid_task_update_preserves_record(api, field, value):
     created = api("POST", "/tasks", json={"title": "Keep original"}).json()
     path = f"/tasks/{created['id']}"
@@ -198,6 +210,8 @@ def test_adv32_invalid_postal_code_preserves_cart(api):
 
 
 @pytest.mark.parametrize("method,path,kwargs", [("GET", "/tasks/9223372036854775808", {}), ("PUT", "/cart/9223372036854775808", {"json": {"quantity": 1}})], ids=["ADV33-task-id", "ADV34-product-id"])
+
+
 def test_out_of_range_ids_return_not_found(api, method, path, kwargs):
     response = api(method, path, **kwargs)
     assert response.status_code == 404
